@@ -1,0 +1,13 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\begin{document}
+\section*{pro-camera: repository structure}
+Every project has three repositories: source (code and license only), tests and documentation.
+\begin{itemize}
+\item \texttt{src-pro-camera}: main source (portable code and the default Linux build);
+\item \texttt{test-pro-camera}: tests, examples, prototypes and demonstration applications (not products);
+\item \texttt{doc-pro-camera}: documentation.
+\end{itemize}
+Moved to the test repository because it is not a product: demo/ (installable demo application; included by settings.gradle when the sibling checkout exists).
+\end{document}
