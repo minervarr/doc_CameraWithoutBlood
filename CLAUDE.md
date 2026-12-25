@@ -11,7 +11,7 @@ Old path -> new location:
 | tools/{build_model,convert_dncnn,convert_dncnn_bayer,dump_erb}.py, tools/dncnn.pth, tools/ncnn/ | src_CameraWithoutBlood/tools/ (same paths) |
 | libs/thirdparty/{kiss_fft,soxr,onnxruntime/include} | src_CameraWithoutBlood/libs/thirdparty/ (same paths) |
 | libs/firstparty/audio_engine (was a submodule of the old minervarr/audio_engine repo) | src_CameraWithoutBlood/libs/firstparty/audio_engine = submodule of https://github.com/minervarr/src_AudioEngine.git (same path) |
-| libs/firstparty/regen_atlas, libs/thirdparty/{flac,libebml,libmatroska,ncnn,rnnoise} | src_CameraWithoutBlood/ submodules (same paths and URLs, same SHAs) |
+| libs/thirdparty/{flac,libebml,libmatroska,ncnn,rnnoise} (regen_atlas was removed 2026-12-25: unused) | src_CameraWithoutBlood/ submodules (same paths and URLs, same SHAs) |
 | CLAUDE.md, GUIDE.md, README.md, camera/README.md, .qwen/skills/ | doc_CameraWithoutBlood/ (same paths) |
 | camera/src/main/cpp/compile_commands.json (generated on a Windows machine) | doc_CameraWithoutBlood/historico/camera_src_main_cpp/ (historical) |
 | tools/{script,script_writer,patch_hwb_cache}.py (one-off patch generators for an obsolete layout) | doc_CameraWithoutBlood/historico/tools/ (historical) |
@@ -145,7 +145,7 @@ The **shutter** (`ui::UI::Action::SHUTTER` → `app.cc` → `Recorder::take_phot
 
 Libraries are organized into `libs/firstparty/` (minervarr repos) and `libs/thirdparty/` (external dependencies):
 
-- **First-party submodules** (`libs/firstparty/`): `Vk_Canvas_Lb_LAW` (canvas + font engine, bundles FreeType + msdfgen), `archive_engine`, `audio_engine`, `regen_atlas`.
+- **First-party submodules** (`libs/firstparty/`): `Vk_Canvas_Lb_LAW` (canvas + font engine, bundles FreeType + msdfgen), `archive_engine`, `audio_engine` (`regen_atlas` removed 2026-12-25: unused).
 - **Third-party submodules** (`libs/thirdparty/`): `libebml`, `libmatroska`, `flac`, `ncnn` (NCNN, built with `NCNN_VULKAN ON`), `rnnoise`. `libusb` comes via `audio_engine`'s `usb_audio.cpp`.
 - **Vendored source (not submodules), also built by CMake:** `libs/thirdparty/kiss_fft` and `libs/thirdparty/soxr` (`CMakeLists.txt` ~lines 23–40).
 - **Prebuilt import (not compiled):** `libs/thirdparty/onnxruntime` — an `IMPORTED` `.so` per ABI (`CMakeLists.txt` ~lines 43–48).

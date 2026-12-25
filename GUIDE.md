@@ -109,7 +109,7 @@ All external code lives in `libs/`. These are **shared libraries** that exist in
 | `vulkan_font_engine` | Nested inside canvas engine — GPU font via FreeType + MSDF | github.com/minervarr/vulkan_font_engine |
 | `audio_engine` | Bitperfect USB DAC access — playback + capture, FLAC | github.com/minervarr/audio_engine |
 | `archive_engine` | Android file I/O helper (compress/extract via Android APIs) | github.com/minervarr/archive_engine |
-| `regen_atlas` | Font atlas rebuild tool — only needed if atlas changes | github.com/minervarr/regen_atlas |
+| `regen_atlas` | REMOVED as a submodule (2026-12-25): MTSDF is gone from the font engine and nothing referenced it. History: github.com/minervarr/regen_atlas | — |
 | `libebml` | EBML binary format library (required by libmatroska) | github.com/Matroska-Org/libebml |
 | `libmatroska` | MKV muxing library | github.com/Matroska-Org/libmatroska |
 | `flac` | Lossless audio encoding — used directly in audio capture pipeline | github.com/xiph/flac |
