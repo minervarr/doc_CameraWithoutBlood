@@ -1,4 +1,4 @@
-Herramientas de produccion de modelos (movidas desde src-pro-camera/tools).
+Herramientas de produccion de modelos (movidas desde src_ProCamera/tools).
 No hacen falta para compilar: el resultado ya esta en src_/.../assets (dncnn.bin, dncnn.param).
 Se retiro de src_ el paquete ncnn-20240410-windows-vs2022 (binarios de terceros para Windows,
 sin ninguna referencia en el build; Windows esta fuera de alcance). Sigue en el repositorio antiguo.

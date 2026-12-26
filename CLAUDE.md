@@ -1,26 +1,26 @@
 # SPLIT LAYOUT (read first)
 
 The original single repository (camera_without_blood, HEAD 5b4ebe6) was split into three independent sibling
-repositories without history: `src-pro-camera`, `doc-pro-camera` (this one), `test-pro-camera`.
+repositories without history: `src_ProCamera`, `doc_ProCamera` (this one), `test_ProCamera`.
 Old path -> new location:
 
 | Old path | New location |
 |---|---|
-| LICENSE, THIRD_PARTY_NOTICES.md, manifest.json, build.gradle, settings.gradle, .gitignore, .gitmodules | src-pro-camera/ (same paths; .gitmodules rewritten, see below) |
-| camera/ (build.gradle, consumer-rules.pro, src/main/**), demo/, engine-audio/, scripts/ | src-pro-camera/ (same paths) |
-| tools/{build_model,convert_dncnn,convert_dncnn_bayer,dump_erb}.py, tools/dncnn.pth, tools/ncnn/ | src-pro-camera/tools/ (same paths) |
-| libs/thirdparty/{kiss_fft,soxr,onnxruntime/include} | src-pro-camera/libs/thirdparty/ (same paths) |
-| libs/firstparty/audio_engine (was a submodule of the old minervarr/audio_engine repo) | src-pro-camera/libs/firstparty/audio_engine = submodule of https://github.com/minervarr/src-audio-engine.git (same path) |
-| libs/thirdparty/{flac,libebml,libmatroska,ncnn,rnnoise} (regen_atlas was removed 2026-12-25: unused) | src-pro-camera/ submodules (same paths and URLs, same SHAs) |
-| CLAUDE.md, GUIDE.md, README.md, camera/README.md, .qwen/skills/ | doc-pro-camera/ (same paths) |
-| camera/src/main/cpp/compile_commands.json (generated on a Windows machine) | doc-pro-camera/historico/camera_src_main_cpp/ (historical) |
-| tools/{script,script_writer,patch_hwb_cache}.py (one-off patch generators for an obsolete layout) | doc-pro-camera/historico/tools/ (historical) |
-| tools/df_validate.py (DeepFilterNet desktop parity oracle) | test-pro-camera/tools/ |
+| LICENSE, THIRD_PARTY_NOTICES.md, manifest.json, build.gradle, settings.gradle, .gitignore, .gitmodules | src_ProCamera/ (same paths; .gitmodules rewritten, see below) |
+| camera/ (build.gradle, consumer-rules.pro, src/main/**), demo/, engine-audio/, scripts/ | src_ProCamera/ (same paths) |
+| tools/{build_model,convert_dncnn,convert_dncnn_bayer,dump_erb}.py, tools/dncnn.pth, tools/ncnn/ | src_ProCamera/tools/ (same paths) |
+| libs/thirdparty/{kiss_fft,soxr,onnxruntime/include} | src_ProCamera/libs/thirdparty/ (same paths) |
+| libs/firstparty/audio_engine (was a submodule of the old minervarr/audio_engine repo) | src_ProCamera/libs/firstparty/audio_engine = submodule of https://github.com/minervarr/src_AudioEngine.git (same path) |
+| libs/thirdparty/{flac,libebml,libmatroska,ncnn,rnnoise} (regen_atlas was removed 2026-12-25: unused) | src_ProCamera/ submodules (same paths and URLs, same SHAs) |
+| CLAUDE.md, GUIDE.md, README.md, camera/README.md, .qwen/skills/ | doc_ProCamera/ (same paths) |
+| camera/src/main/cpp/compile_commands.json (generated on a Windows machine) | doc_ProCamera/historico/camera_src_main_cpp/ (historical) |
+| tools/{script,script_writer,patch_hwb_cache}.py (one-off patch generators for an obsolete layout) | doc_ProCamera/historico/tools/ (historical) |
+| tools/df_validate.py (DeepFilterNet desktop parity oracle) | test_ProCamera/tools/ |
 | git_wrapper (binary) | not included (ignored by /git_wrapper in .gitignore) |
 
 Other changes (all in src_): (1) the engines Vk_Canvas_Lb_LAW / vulkan_font_engine / vk_compute are located by the cache
 variables VK_CANVAS_DIR / FONT_ENGINE_DIR / VKC_DIR (and the Gradle property vkCanvasDir); only their DEFAULT changed, to the
-siblings `../src-vulkan-canvas-engine`, `../src-vulkan-font-engine`, `../src-vulkan-compute-engine` (relative to the repo root). (2) demo/build.gradle
+siblings `../src_VkCanvasLbLaw`, `../src_VulkanFontEngine`, `../src_VkCompute` (relative to the repo root). (2) demo/build.gradle
 no longer carries release-signing secrets: it reads `keystore.properties` (keys storeFile, storePassword, keyAlias, keyPassword;
 NOT versioned, git-ignored); without it the release build is unsigned. (3) .gitignore gained `keystore.properties` and `/git_wrapper`.
 The body below this header is the original text, unchanged.
