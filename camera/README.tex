@@ -1,0 +1,196 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{\texorpdfstring{\texttt{:camera} --- embeddable full-screen camera scene}{:camera --- embeddable full-screen camera scene}}\label{camera--embeddable-full-screen-camera-scene}
+
+This module packages the whole camera (Vulkan UI, PHOTO + VIDEO, the PHOTO/VIDEO
+toggle) as an Android \textbf{library} (\texttt{.aar}). A host app launches it as a
+full-screen scene; when the user backs out, the host receives the files captured
+during that session.
+
+\subsection{Use it from another app}\label{use-it-from-another-app}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// 1. Open the camera scene (plain Activity Result API, no androidx required):}
+\NormalTok{startActivityForResult}\OperatorTok{(}\NormalTok{CameraLauncher}\OperatorTok{.}\NormalTok{createIntent}\OperatorTok{(}\KeywordTok{this}\OperatorTok{),}\NormalTok{ REQ\_CAMERA}\OperatorTok{)}
+
+\CommentTok{// optional: choose an output dir / start in video mode}
+\NormalTok{startActivityForResult}\OperatorTok{(}
+\NormalTok{    CameraLauncher}\OperatorTok{.}\NormalTok{createIntent}\OperatorTok{(}\KeywordTok{this}\OperatorTok{,} \CommentTok{/*outputDir=*/}\KeywordTok{null}\OperatorTok{,} \CommentTok{/*startVideo=*/}\KeywordTok{false}\OperatorTok{),}
+\NormalTok{    REQ\_CAMERA}\OperatorTok{)}
+
+\CommentTok{// 2. Read back the captured files:}
+\KeywordTok{override} \KeywordTok{fun} \FunctionTok{onActivityResult}\OperatorTok{(}\VariableTok{req}\OperatorTok{:} \DataTypeTok{Int}\OperatorTok{,} \VariableTok{res}\OperatorTok{:} \DataTypeTok{Int}\OperatorTok{,} \KeywordTok{data}\OperatorTok{:} \DataTypeTok{Intent}\OperatorTok{?)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{req }\OperatorTok{==}\NormalTok{ REQ\_CAMERA}\OperatorTok{)} \OperatorTok{\{}
+        \KeywordTok{val} \VariableTok{files}\OperatorTok{:}\NormalTok{ Array}\OperatorTok{\textless{}}\KeywordTok{String}\OperatorTok{\textgreater{}} \OperatorTok{=}\NormalTok{ CameraLauncher}\OperatorTok{.}\NormalTok{parseResult}\OperatorTok{(}\NormalTok{res}\OperatorTok{,} \KeywordTok{data}\OperatorTok{)} \CommentTok{// absolute paths}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The user shoots photos/videos with the full camera UI, then presses \textbf{Back} to
+return. Photos save immediately; a video runs an offline finalize first (the
+scene shows "Processing N\%") and is returned once complete.
+
+\subsubsection{\texorpdfstring{androidx \texttt{ActivityResultContract} (optional)}{androidx ActivityResultContract (optional)}}\label{androidx-activityresultcontract-optional}
+
+The library adds no androidx dependency. If your host uses androidx, wrap the
+helper in a few lines:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{class}\NormalTok{ CameraContract }\OperatorTok{:} \DataTypeTok{ActivityResultContract}\OperatorTok{\textless{}}\DataTypeTok{Unit}\NormalTok{, }\DataTypeTok{Array}\OperatorTok{\textless{}}\DataTypeTok{String}\OperatorTok{\textgreater{}\textgreater{}()} \OperatorTok{\{}
+    \KeywordTok{override} \KeywordTok{fun} \FunctionTok{createIntent}\OperatorTok{(}\VariableTok{ctx}\OperatorTok{:} \DataTypeTok{Context}\OperatorTok{,} \VariableTok{input}\OperatorTok{:} \DataTypeTok{Unit}\OperatorTok{)} \OperatorTok{=}\NormalTok{ CameraLauncher}\OperatorTok{.}\NormalTok{createIntent}\OperatorTok{(}\NormalTok{ctx}\OperatorTok{)}
+    \KeywordTok{override} \KeywordTok{fun} \FunctionTok{parseResult}\OperatorTok{(}\VariableTok{resultCode}\OperatorTok{:} \DataTypeTok{Int}\OperatorTok{,} \VariableTok{intent}\OperatorTok{:} \DataTypeTok{Intent}\OperatorTok{?)} \OperatorTok{=}
+\NormalTok{        CameraLauncher}\OperatorTok{.}\NormalTok{parseResult}\OperatorTok{(}\NormalTok{resultCode}\OperatorTok{,}\NormalTok{ intent}\OperatorTok{)}
+\OperatorTok{\}}
+\CommentTok{// val cam = registerForActivityResult(CameraContract()) \{ files {-}\textgreater{} ... \}}
+\CommentTok{// cam.launch(Unit)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Output location}\label{output-location}
+
+Captures go to the host\textquotesingle s \textbf{app-specific} external dir
+(\texttt{getExternalFilesDir(null)/camera}) by default --- scoped-storage-safe, so it
+works regardless of the host\textquotesingle s \texttt{targetSdk} and needs no storage permission. Pass
+\texttt{CameraLauncher.EXTRA\_OUTPUT\_DIR} to override.
+
+\subsection{Sharing engines across apps (avoiding duplicate classes)}\label{sharing-engines-across-apps-avoiding-duplicate-classes}
+
+All the heavy native engines (Vk\_Canvas\_Lb\_LAW, ncnn, FreeType, libusb,
+flac, matroska, ONNX Runtime, \ldots) are compiled into a single
+\texttt{libcamera\_recorder.so} and sealed inside it --- a host that also uses them
+natively keeps its own copy with \textbf{no conflict}.
+
+The \textbf{only} shared \emph{Java} is \texttt{audio\_engine} (\texttt{com.nerio.audioengine}), exposed
+as its own coordinate via the \textbf{\texttt{:engine-audio}} module (a transitive
+dependency of this library). If your host app \emph{also} uses \texttt{audio\_engine}:
+
+\begin{itemize}
+\tightlist
+\item
+  Depend on the \textbf{same \texttt{:engine-audio} coordinate} --- Gradle keeps one copy, or
+\item
+  \texttt{exclude} it from the camera dependency and provide your own:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{implementation}\OperatorTok{(}\FunctionTok{project}\OperatorTok{(}\StringTok{\textquotesingle{}:camera\textquotesingle{}}\OperatorTok{))} \OperatorTok{\{}\NormalTok{ exclude group}\OperatorTok{:} \StringTok{\textquotesingle{}com.nerio.audioengine\textquotesingle{}} \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{itemize}
+
+(\texttt{archive\_engine}\textquotesingle s Java is intentionally not bundled --- it was unused.)
+
+\subsection{Constraints}\label{constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{arm64-v8a only.} The host app must ship \texttt{arm64-v8a}.
+\item
+  Large native footprint (the whole camera stack) is inherited by the host.
+\item
+  Long video clips take a few seconds to return after Back (offline finalize).
+\end{itemize}
+
+\subsection{Standalone / reference app}\label{standalone--reference-app}
+
+The \texttt{:demo} module is a thin launcher (one button) that opens this scene and
+logs the returned files --- also the build used for on-device verification.
+
+\end{document}

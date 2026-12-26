@@ -1,0 +1,340 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{SPLIT LAYOUT (read first)}\label{split-layout-read-first}
+
+The original single repository (camera\_without\_blood, HEAD 5b4ebe6) was split into three independent sibling
+repositories without history: \texttt{src\_ProCamera}, \texttt{doc\_ProCamera} (this one), \texttt{test\_ProCamera}.
+Old path -\textgreater{} new location:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Old path & New location \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+LICENSE, THIRD\_PARTY\_NOTICES.md, manifest.json, build.gradle, settings.gradle, .gitignore, .gitmodules & src\_ProCamera/ (same paths; .gitmodules rewritten, see below) \\
+camera/ (build.gradle, consumer-rules.pro, src/main/**), demo/, engine-audio/, scripts/ & src\_ProCamera/ (same paths) \\
+tools/\{build\_model,convert\_dncnn,convert\_dncnn\_bayer,dump\_erb\}.py, tools/dncnn.pth, tools/ncnn/ & src\_ProCamera/tools/ (same paths) \\
+libs/thirdparty/\{kiss\_fft,soxr,onnxruntime/include\} & src\_ProCamera/libs/thirdparty/ (same paths) \\
+libs/firstparty/audio\_engine (was a submodule of the old minervarr/audio\_engine repo) & src\_ProCamera/libs/firstparty/audio\_engine = submodule of \url{https://github.com/minervarr/src_AudioEngine.git} (same path) \\
+libs/thirdparty/\{flac,libebml,libmatroska,ncnn,rnnoise\} (regen\_atlas was removed 2026-12-25: unused) & src\_ProCamera/ submodules (same paths and URLs, same SHAs) \\
+CLAUDE.md, GUIDE.md, README.md, camera/README.md, .qwen/skills/ & doc\_ProCamera/ (same paths) \\
+camera/src/main/cpp/compile\_commands.json (generated on a Windows machine) & doc\_ProCamera/historico/camera\_src\_main\_cpp/ (historical) \\
+tools/\{script,script\_writer,patch\_hwb\_cache\}.py (one-off patch generators for an obsolete layout) & doc\_ProCamera/historico/tools/ (historical) \\
+tools/df\_validate.py (DeepFilterNet desktop parity oracle) & test\_ProCamera/tools/ \\
+git\_wrapper (binary) & not included (ignored by /git\_wrapper in .gitignore) \\
+\end{longtable}
+}
+
+Other changes (all in src\_): (1) the engines Vk\_Canvas\_Lb\_LAW / vulkan\_font\_engine / vk\_compute are located by the cache
+variables VK\_CANVAS\_DIR / FONT\_ENGINE\_DIR / VKC\_DIR (and the Gradle property vkCanvasDir); only their DEFAULT changed, to the
+siblings \texttt{../src\_VkCanvasLbLaw}, \texttt{../src\_VulkanFontEngine}, \texttt{../src\_VkCompute} (relative to the repo root). (2) demo/build.gradle
+no longer carries release-signing secrets: it reads \texttt{keystore.properties} (keys storeFile, storePassword, keyAlias, keyPassword;
+NOT versioned, git-ignored); without it the release build is unsigned. (3) .gitignore gained \texttt{keystore.properties} and \texttt{/git\_wrapper}.
+The body below this header is the original text, unchanged.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{CLAUDE.md}\label{claudemd}
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+\subsection{What this is}\label{what-this-is}
+
+A pro Android camera recorder that bypasses high-level Android frameworks (no CameraX/Jetpack, no Java UI) to capture the highest-quality video/audio the hardware allows and mux it into an \texttt{.mkv}. The UI is rendered entirely with Vulkan; almost all logic is C++17. The app is evolving toward a \textbf{headless background recorder} --- a foreground service + wake lock keep it capturing while backgrounded / screen-off (see Architecture). \texttt{GUIDE.md} has the original vision and design rationale, but it is partly \textbf{stale} --- it predates the \texttt{jni/}, \texttt{isp/}, and \texttt{camera/dng\_*} code and still claims "no Java," which is no longer true (see Architecture). Trust the code over \texttt{GUIDE.md} when they disagree.
+
+\subsection{Module layout (the camera is a reusable library)}\label{module-layout-the-camera-is-a-reusable-library}
+
+The repo is a 3-module Gradle build so the whole camera can be \textbf{embedded in
+another app} as a full-screen scene (see "Embedding" below):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{:camera}} --- \texttt{com.android.library}, namespace \texttt{io.nava.camera}. All the
+  native code (\texttt{camera/src/main/cpp}, builds \texttt{libcamera\_recorder.so}), the camera
+  Java (\texttt{HdrCameraSession}, \texttt{RecordingService}, \texttt{CameraActivity}, \texttt{CameraLauncher}),
+  and assets (shaders/font/models). \textbf{This produces the \texttt{.aar}.}
+\item
+  \textbf{\texttt{:engine-audio}} --- \texttt{com.android.library}, namespace \texttt{com.nerio.audioengine}.
+  Wraps \texttt{audio\_engine}\textquotesingle s \textbf{Java} as a standalone Maven coordinate so a host app
+  that also uses audio\_engine dedups it (the audio \emph{native} still compiles into
+  \texttt{libcamera\_recorder.so}). \texttt{:camera} \texttt{api}-depends on it.
+\item
+  \textbf{\texttt{:demo}} --- \texttt{com.android.application} (\texttt{io.nava.camera.demo}). Thin launcher
+  that opens the camera scene and logs the returned files; the installable build
+  for on-device verification.
+\end{itemize}
+
+Source paths below written as \texttt{cpp/...} live under \texttt{camera/src/main/cpp/...}.
+
+\subsection{Build \& run}\label{build--run}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ submodule update }\AttributeTok{{-}{-}init} \AttributeTok{{-}{-}recursive}   \CommentTok{\# required: CMake builds most libs from source}
+\ExtensionTok{./gradlew}\NormalTok{ :demo:assembleDebug              }\CommentTok{\# debug APK (builds the :camera native lib + .aar)}
+\ExtensionTok{./gradlew}\NormalTok{ :demo:installDebug               }\CommentTok{\# build + adb install}
+\ExtensionTok{./gradlew}\NormalTok{ :camera:assembleRelease          }\CommentTok{\# the camera .aar (camera/build/outputs/aar/)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Single ABI only:} \texttt{arm64-v8a} (\texttt{abiFilters} in \texttt{camera/build.gradle}); a host
+  app embedding the \texttt{.aar} must also ship \texttt{arm64-v8a}.
+\item
+  \textbf{\texttt{slangc.exe} path is hardcoded} in \texttt{camera/src/main/cpp/CMakeLists.txt} (\texttt{SLANGC}, \textasciitilde line 100) to \texttt{C:/VulkanSDK/1.4.341.1/Bin/slangc.exe}. If the Vulkan SDK is elsewhere, edit that line or the build fails at shader compilation. Slang shaders in \texttt{libs/.../vulkan\_font\_engine/.../shaders\_src/*.slang} compile to SPIR-V in \texttt{camera/src/main/assets/shaders/}.
+\item
+  Toolchain: NDK \texttt{29.0.14206865}, CMake \texttt{3.22.1+}, \texttt{compileSdk\ 37}, \texttt{minSdk\ 26}. The \texttt{:camera} library has \textbf{no \texttt{targetSdk}} (the host governs it at runtime); the \texttt{:demo} app pins \texttt{targetSdk\ 28}. Captures no longer depend on legacy external storage --- \texttt{CameraActivity.cameraOutputDir()} writes to the host\textquotesingle s \texttt{getExternalFilesDir()} (scoped-storage-safe), so a modern host (targetSdk 33+) works. The old public-\texttt{Documents} path (\texttt{archive::get\_documents\_path}) survives only as a fallback for a non-\texttt{CameraActivity} host.
+\item
+  \texttt{scripts/build.bat} (→ \texttt{scripts/build.ps1}) is a one-click \textbf{clean-clone} build: submodules + the ONNX Runtime \texttt{.so} \textbf{from source} (\texttt{scripts/build\_onnxruntime.ps1}, which self-heals GitLab dep-hash drift in \texttt{cmake/deps.txt}) + the APK. For normal iteration use \texttt{gradlew}; \texttt{scripts/build.bat} is for a fresh checkout or to (re)build ORT into \texttt{libs/onnxruntime/lib/\textless{}abi\textgreater{}/}.
+\item
+  No automated tests exist. Verification is on-device only (see below).
+\end{itemize}
+
+\subsubsection{Screenshots / device debugging}\label{screenshots--device-debugging}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{scripts/screenshot.bat} --- grabs a screencap from the first attached adb device and pulls it locally.
+\item
+  Native logs go to logcat \textbf{and} to \texttt{\textless{}externalDataPath\textgreater{}/app.log} (see \texttt{main.cc} / \texttt{logger.cc}). Key logcat tags: \texttt{RawVideo}, \texttt{Recorder}, \texttt{HdrCamera}, \texttt{DfNet}, \texttt{AudioCapture}.
+\item
+  The RAW pipeline emits a per-window profile line (\texttt{RawVideo:\ ..\ fps\ \textbar{}\ gpu\ A/MAXms\ enc-wait\ B/MAXms\ cam-gap\ MAXms\ ..}) for locating frame-rate stalls.
+\item
+  Verify recorded output with \texttt{ffprobe} (expect HEVC Main 10, \texttt{yuv420p10le}, \texttt{bt2020nc/smpte2084/pc} for the RAW PQ path) and play it back on-device.
+\item
+  \textbf{Gotcha that wasted a lot of time once:} when on-device behavior contradicts the source, first confirm the build actually \textbf{compiled and installed}. The native build can fail (a C++ error) while a \emph{prior} APK stays installed, so you end up testing stale code. Verify by grepping logcat for a log string you know is new (\texttt{adb\ logcat\ -d\ -s\ DfNet:*\ AudioCapture:*}) before debugging the algorithm. From Git Bash, \texttt{adb\ pull}/\texttt{shell} of \texttt{/storage/...} paths needs \texttt{MSYS\_NO\_PATHCONV=1}.
+\item
+  \textbf{Verification devices in use:} a \textbf{Galaxy S23 Ultra} (exercises the RAW\_PQ path) and a \textbf{Motorola moto g06} (no Camera2 RAW → legacy HLG video + the YUV→PNG still path; HEVC encoder caps its video \textasciitilde1440×1088). Wireless-debug ports change on every reconnect --- re-\texttt{adb\ connect\ \textless{}ip:port\textgreater{}} and expect to be handed a new port.
+\item
+  \textbf{Host-side \texttt{.mkv}/audio diagnostics:} \texttt{ffmpeg\ -i\ clip\ -af\ volumedetect\ -f\ null\ -} for audio level (a silent USB-DAC clip is \texttt{\textasciitilde{}-73\ dB}); \texttt{adb\ exec-out\ "dd\ if=\textless{}path\textgreater{}\ bs=1M\ count=N"} grabs just a clip\textquotesingle s \emph{header} without pulling the whole multi-GB file; \texttt{Format-Hex} of the first 64 bytes confirms the EBML \texttt{DocType} (see the muxer gotcha under Muxing).
+\end{itemize}
+
+\subsection{Architecture}\label{architecture}
+
+\subsubsection{Embedding (host integration) --- the camera as a full-screen scene}\label{embedding-host-integration--the-camera-as-a-full-screen-scene}
+
+The whole camera is launchable from another app via \texttt{io.nava.camera.CameraActivity}
+(a \texttt{NativeActivity} subclass) --- see \texttt{camera/README.md}. A host uses
+\texttt{CameraLauncher.createIntent()} + the Activity Result API; the scene owns the
+window, the user shoots PHOTO/VIDEO, presses \textbf{Back}, and the host gets the
+captured file paths. Wiring: the \textbf{Back key is handled in native} (\texttt{app.cc}
+\texttt{handle\_input} → \texttt{exit\_requested\_}); \texttt{App::maybe\_finish\_session()} waits out the
+async \textbf{FINALIZING} phase, then JNI-up-calls \texttt{CameraActivity.finishWithResults(String{[}{]})}
+(\texttt{jni::host\_finish\_with\_results}). Exact output paths are recorded as each file is
+written (\texttt{jni::session\_record\_file} in \texttt{nativeOn\{Raw,Still\}Frame} + the \texttt{.mkv} in
+\texttt{app.cc}). Output dir + initial mode come \emph{down} from the Activity
+(\texttt{cameraOutputDir()}/\texttt{cameraStartVideo()}). Don\textquotesingle t reintroduce a hardcoded output
+path --- it must stay host-relative (\texttt{getExternalFilesDir}).
+
+\subsubsection{Hybrid native/Java split --- the key thing to understand}\label{hybrid-nativejava-split--the-key-thing-to-understand}
+
+Although the app is a \texttt{NativeActivity} driven by C++, the \textbf{Camera2 capture session lives in Java} (\texttt{app/src/main/java/io/nava/camera/HdrCameraSession.java}). This is unavoidable: 10-bit HDR (\texttt{OutputConfiguration.setDynamicRangeProfile}) and the HLG10 encoder path have \textbf{no NDK equivalent}. The native side controls the session and receives frames through the JNI bridge in \texttt{cpp/jni/jni\_camera.\{cc,hh\}}:
+
+\begin{itemize}
+\tightlist
+\item
+  Preview frames come back to native as \texttt{AHardwareBuffer}s (zero-copy into the Vulkan renderer), each with a \texttt{release} callback that must be called exactly once.
+\item
+  While recording in legacy mode, Java drives the HEVC encoder and forwards encoded packets back to the native muxer.
+\item
+  \textbf{Background recording:} the second Java class, \texttt{RecordingService.java}, is a \texttt{startForeground()} / \texttt{START\_STICKY} service (\texttt{foregroundServiceType="camera\textbar{}microphone"}) that also holds a \texttt{PARTIAL\_WAKE\_LOCK} ("camera:record"). \texttt{HdrCameraSession.startCameraService()/stopCameraService()} bring it up/down as the preview starts/stops, so Android keeps the camera grant and the CPU keeps developing/encoding with the screen off. The \texttt{FOREGROUND\_SERVICE*} + \texttt{WAKE\_LOCK} permissions in \texttt{AndroidManifest.xml} exist for this.
+\end{itemize}
+
+The native \texttt{cpp/camera/} code (\texttt{camera.cc}, \texttt{dng\_writer.cc}, \texttt{dng\_meta\_source.cc}) supplies the static DNG metadata reused by the RAW video ISP and contains a native RAW/DNG still path --- but the \textbf{live shutter is Java} (\texttt{HdrCameraSession.takePhoto}), not \texttt{cam::Camera::take\_photo}. See \textbf{Still photos} below.
+
+\subsubsection{Lifecycle / ownership}\label{lifecycle--ownership}
+
+\texttt{android\_main()} (\texttt{main.cc}) → \texttt{App} (\texttt{app.\{cc,hh\}}) owns the Vulkan \texttt{Renderer} + \texttt{Canvas}, the \texttt{ui::UI}, and the \texttt{rec::Recorder} (\texttt{cpp/recorder/recorder.\{cc,hh\}}). \texttt{App} distinguishes surface-tied teardown (\texttt{destroy\_vulkan}, on surface loss/rotate) from full recorder shutdown --- the camera keeps running across renderer recreation.
+
+\texttt{Recorder} is a 4-state machine --- \texttt{IDLE,\ PREVIEW,\ SAVING,\ FINALIZING} (\texttt{recorder.hh}). The interesting one is \textbf{\texttt{FINALIZING} (offline finalize):} \texttt{stop\_saving()} returns immediately and a background \texttt{finalize\_thread\_} keeps draining the slower-than-realtime NLM/ISP backlog through the encoder and muxer after the camera has stopped --- the UI shows \textbf{"Processing N\%"} (\texttt{Recorder::finalize\_percent()} → \texttt{ui/ui.cc}). No new recording can start until it returns to \texttt{PREVIEW}.
+
+\textbf{Preview freezes during RAW recording (intended).} At idle the live preview renders normally, but while RAW-recording the Java session \textbf{drops the preview target from the capture request} (\texttt{HdrCameraSession.java}, the \texttt{rawRecord} branch) and \texttt{App} \textbf{skips swapchain presents} (\texttt{app.cc}) --- both hand the whole GPU to the ISP compute, which a periodic compositor present would otherwise stall \textasciitilde90 ms and drop frames.
+
+\subsubsection{\texorpdfstring{Two video pipelines (chosen at runtime in \texttt{Recorder::choose\_video\_mode})}{Two video pipelines (chosen at runtime in Recorder::choose\_video\_mode)}}\label{two-video-pipelines-chosen-at-runtime-in-recorderchoose_video_mode}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{RAW\_PQ} (native, preferred, device-verified):} Java streams RAW16 Bayer into a shared \texttt{DEVICE\_LOCAL\textbar{}HOST\_VISIBLE} staging buffer that the \textbf{Vulkan compute ISP} reads directly as a \texttt{StructuredBuffer} --- \textbf{no upload copy} (the camera-thread memcpy stays; AHardwareBuffer import is impossible for RAW16 on Adreno). \texttt{cpp/isp/raw\_video\_pipeline.cc} runs, per frame: an optional Bayer denoise prepass (\texttt{denoise\_bayer.slang}), then the demosaic --- default \textbf{HQ directional}, a two-pass RCD-style method (\texttt{green\_isp.slang} builds a directional green plane → \texttt{debayer\_isp.slang} reconstructs R/B from residual color differences), selectable to the single-pass \textbf{Malvar} path in the same \texttt{debayer\_isp.slang} (demosaic mode = \texttt{push.cfa} \textbf{bit 8}) --- then white balance, CCM to BT.2020, PQ ST 2084, P010 pack. An optional \textbf{chroma-only denoise} then runs \emph{post-ISP}: when on (\texttt{push.cfa} \textbf{bit 9}), \texttt{debayer\_isp.slang} diverts the noisy CbCr into a per-slot scratch buffer and \texttt{chroma\_denoise.slang} runs a luma-guided bilateral over chroma, leaving the \textbf{luma plane byte-identical}. Output → \texttt{AMediaCodec} HEVC Main10 byte-buffer encoder → native muxer. These passes are switched by \texttt{RawVideoPipeline} atomics (\texttt{set\_denoise/set\_demosaic\_hq/set\_temporal/set\_chroma}); current \textbf{defaults = HQ demosaic + chroma denoise on}, with the legacy Bayer denoise and the motion-adaptive \texttt{temporal\_denoise.slang} present but \textbf{off} (the temporal pass is device-verified to smear handheld motion --- a known dead end, kept dormant for reference). The ISP uses its \textbf{own Vulkan device}, separate from the rendering one (\texttt{cpp/isp/vk\_compute.cc}), and a \texttt{kInFlight=3} command-buffer ring overlaps GPU compute with the CPU readback+encode.
+\item
+  \textbf{\texttt{LEGACY\_HLG} (Java fallback):} for devices without RAW or a P010 encoder --- the Java \texttt{HdrCameraSession} HLG10 MediaCodec path. Record/preview aspect comes from the sensor\textquotesingle s true active array (\texttt{sensorAspect()} ← \texttt{SENSOR\_INFO\_ACTIVE\_ARRAY\_SIZE}), \textbf{not} \texttt{getOutputSizes()} max-area: the framework moves sub-30 fps modes to the \emph{high-resolution} list, so on some sensors the largest \emph{full-rate} output is a square and the old max-area heuristic recorded a 1:1 crop.
+\end{itemize}
+
+The RAW\_PQ pipeline is \textbf{device-verified} on a Galaxy S23 Ultra (SD8g2 / Adreno 740): sustained \textbf{30.0 fps / 0 drops} at 4080×3060, HEVC Main10 PQ. Frame rate (30 fps RAW --- sensor-locked) and bitrate (\textasciitilde240 Mbps --- HEVC L6.x tier ceiling) are \textbf{hardware/encoder walls}, not tunables. See \texttt{\textasciitilde{}/.claude/.../memory/raw-pq-pipeline-status.md} for the full optimization history and the items still worth watching (encoder stride bytes-vs-pixels heuristic, sensor-clock BOOTTIME→MONOTONIC rebase, the \texttt{wb\_valid\_} gate).
+
+\textbf{Frame store + offline develop.} RAW16 frames flow from the camera through \texttt{cpp/isp/frame\_store.\{cc,hh\}}, a FIFO between the \textasciitilde30 fps producer and the slower-than-realtime NLM/ISP consumer. The header comment still describes a disk-spill design, but the \textbf{\texttt{.cc} is authoritative and never spills}: a bounded in-RAM queue (\textasciitilde16 frames ≈ 0.4 GB); under sustained overload \texttt{push()} drops the \emph{newest} frame past the cap rather than writing tens of GB to storage. When develop falls behind during capture, the backlog is finished after Stop in the \texttt{FINALIZING} phase (see Lifecycle). A strong NLM pass (\texttt{nlm\_bayer.slang}) runs in this offline develop; see \texttt{\textasciitilde{}/.claude/.../memory/offline-finalize-nlm.md}. An experimental \textbf{NCNN (Vulkan) DNCNN Bayer denoiser} also exists (\texttt{cpp/isp/ai\_denoiser.\{cc,hh\}}): it is \texttt{init()}\textquotesingle d in \texttt{raw\_video\_pipeline.cc} but its \texttt{run()} call is \textbf{commented out}, so it is \textbf{not in the live pipeline} --- scaffolding, like the dormant temporal pass.
+
+\subsubsection{Still photos (the shutter)}\label{still-photos-the-shutter}
+
+The \textbf{shutter} (\texttt{ui::UI::Action::SHUTTER} → \texttt{app.cc} → \texttt{Recorder::take\_photo} → \texttt{jni::hdr\_take\_photo}) routes to \textbf{Java \texttt{HdrCameraSession.takePhoto}}. Java picks the still stream by an \texttt{activeStill} flag set when the session is built:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{RAW devices → DNG.} A 3-shot exposure-bracketed RAW16 burst; each frame is paired with its capture result by sensor timestamp and written via \texttt{nativeOnRawFrame} → \texttt{cpp/camera/dng\_writer.cc}.
+\item
+  \textbf{Non-RAW devices → full-res YUV → lossless PNG.} Devices without a Camera2 \texttt{RAW} capability capture the largest \texttt{YUV\_420\_888} size and save it losslessly: \texttt{onStillImage} copies the planes, then a \textbf{dedicated single-thread worker} (with a FIFO output-name queue so bursts don\textquotesingle t mislabel) runs \texttt{nativeOnStillFrame} → \texttt{cpp/camera/still\_writer.cc} (vendored \texttt{third\_party/stb\_image\_write.h}; BT.601 limited-range YUV→RGB, sensor orientation baked into the pixels, NR/edge \textbf{off}). The encode is slow (\textasciitilde9 s for 12 MP --- \texttt{stb}\textquotesingle s deflate), so it must stay off the camera reader thread; the worker is \texttt{shutdown()}-ed (not killed) on stop so queued shots still flush.
+\end{itemize}
+
+\textbf{PHOTO vs VIDEO is a session split} on the legacy/non-raw path: \texttt{preview\ +\ still} in PHOTO mode vs \texttt{preview\ +\ encoder} in VIDEO mode (\texttt{setPhotoMode} recreates the session on the UI toggle) --- never preview+encoder+still together (not a guaranteed stream combo). RAW-video devices are unaffected (their session is preview+RAW16, and stills come from the same RAW stream).
+
+\textbf{No "max resolution" / 50 MP.} A vendor-interpolated 50 MP mode was built and \textbf{removed}: budget Quad-Bayer-marketed sensors expose 8160×6144 only via a private ODM tag (\texttt{com.ontim.private.metadata.availableStreamInterpolaCfg}, i.e. \emph{interpolated}, not real detail), and the standard \texttt{SCALER\_STREAM\_CONFIGURATION\_MAP\_MAXIMUM\_RESOLUTION} is \textbf{null} without the \texttt{ULTRA\_HIGH\_RESOLUTION\_SENSOR} capability --- the NDK reads the same HAL metadata, so it\textquotesingle s unreachable from "pure C++" too. The sensor\textquotesingle s real binned max (\textasciitilde12.6 MP on that device) is the ceiling. Don\textquotesingle t re-add it.
+
+\subsubsection{Muxing, audio, UI}\label{muxing-audio-ui}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Muxer} (\texttt{cpp/muxer/}, libmatroska + libebml): writes \texttt{.mkv}. A \textbf{single writer thread muxes both audio and video} (\texttt{Recorder::MuxPkt} queue) so disk I/O on cluster flushes never backpressures the encoder drain or the FLAC capture thread. \textbf{EBML-head gotcha:} the file\textquotesingle s \texttt{kWriteDefault} is libebml\textquotesingle s \texttt{WriteSkipDefault}, which omits any element whose value equals the libebml default --- including the EBML \textbf{\texttt{DocType}} ("matroska" \emph{is} its default). Rendered that way the file has doctype \texttt{(none)}: ffmpeg/VLC/mpv cope, but \textbf{strict players/editors then build no timeline}. The EBML head must therefore render with \texttt{kWriteAll} (\texttt{WriteAll}) so \texttt{DocType} is emitted; everything else stays \texttt{kWriteDefault}. The Segment is intentionally left \textbf{unknown-size with no final SeekHead} (streaming-valid); \texttt{KaxDuration} is patched in place at \texttt{close()}.
+\item
+  \textbf{Audio} (\texttt{cpp/audio/audio\_capture.cc}): USB DAC capture via \texttt{libusb} (from the \texttt{audio\_engine} submodule), encoded inline to \textbf{FLAC} and muxed into the \texttt{.mkv} at the native rate; \texttt{aaudio} (built-in mic) is the fallback when no DAC is attached. \textbf{Source selection + FLAC init (\texttt{start()}):} \texttt{open\_fd()} adopts the USB device\textquotesingle s \emph{highest} advertised rate/depth/channels ("max everything"), and \texttt{Recorder} falls back to the internal mic if a granted USB device exposes no capture stream (playback-only DAC). The muxer only adds the audio track when \texttt{is\_capturing()\ \&\&\ !codec\_private().empty()}, and \texttt{codec\_private()} is only filled once \texttt{FLAC\_\_stream\_encoder\_init\_stream} succeeds --- so a \textbf{failed FLAC init silently drops the whole audio track} (and with it the \texttt{\_ai.flac} side-car). libFLAC\textquotesingle s \emph{streamable subset} rejects sample rates \textbf{≥ 655360 Hz} (705.6/768 kHz high-end ADCs hit this), so \texttt{start()} retries init with \texttt{streamable\_subset(false)} to keep the native raw rate (still lossless; FLAC max 1048575 Hz), after a sanity-guard on the negotiated format (rate\textgreater0, ch 1--8, bits 4--32 --- also prevents a div-by-0 in the capture loop). It logs \texttt{FLAC\ encoder\ ready:\ …Hz\ …ch\ …bit\ (subset\textbar{}non-subset)}. Sensor PTS vs audio clock domains are reconciled in the RAW pipeline (BOOTTIME→MONOTONIC rebase). \textbf{DeepFilterNet denoise} (\texttt{cpp/audio/df\_net.\{cc,hh\}}, \textbf{device-verified}): a real DeepFilterNet3 speech denoiser on \textbf{ONNX Runtime, CPU EP, \texttt{ORT\_ENABLE\_ALL}} --- the 3 bundled ONNX models (\texttt{assets/models/tmp/export/\{enc,erb\_dec,df\_dec\}.onnx}) driven by a hand-ported, libdf-exact front/back-end (vorbis-window STFT, width-based ERB, \texttt{erb\_norm}/\texttt{unit\_norm}, ERB mask + optional \textbf{post-filter} + 5-tap deep filter, ISTFT; \texttt{kiss\_fft} for the transforms). Runs \textbf{offline over the whole clip in the \texttt{FINALIZING} phase} (the exported models have no GRU state I/O, so per-frame streaming is impossible), \textbf{chunked-with-warmup}, per-channel (\textbf{stereo preserved}). Output is a single \textbf{48 kHz/24-bit \texttt{\textless{}clip\textgreater{}\_ai.flac} side-car} --- DeepFilterNet \textbf{+ post-filter baked in} (\texttt{DfNet::process(buf,\ post\_filter)}). \textbf{By design the \texttt{.mkv}\textquotesingle s own audio stays the untouched native-rate raw track} (the user wants the rawest video; the denoise is a convenience side-car, deliberately NOT muxed in), and \textbf{no loudness normalization} is applied (it would crush conversational dynamics). Measured on-device: noise floor −44→−63 dB (\textbf{≈+19 dB SNR}), voice level/dynamics preserved. If the model is missing/fails, \texttt{finalize\_denoise()} falls back to the original audio per channel. \textbf{CPU EP only} --- XNNPACK/NNAPI/QNN were tried and don\textquotesingle t help (model is GRU-bound; the bundled \texttt{.so} does contain those providers). \texttt{tools/df\_validate.py} is the desktop parity/quality \textbf{oracle} --- it runs the real ONNX models via \texttt{libdf} and is the regression check for any front/back-end change. First-chunk \texttt{DfNet}-tagged stage diagnostics (input/feat/mask/coefs/output rms·min·max·nan) localize on-device issues. \texttt{rnnoise} remains an unused submodule. See \texttt{\textasciitilde{}/.claude/.../memory/deepfilternet-audio-impl.md}. \textbf{USB teardown gotcha:} \texttt{UsbAudioDriver} (in \texttt{audio\_engine}) runs a \emph{refcounted} libusb event thread; a \textbf{mid-stream device detach} can leak that refcount (\texttt{stopCapture()}\textquotesingle s "already torn down" early-return skips \texttt{releaseEventThread()}), leaving the thread spinning in \texttt{libusb\_handle\_events} --- then \texttt{libusb\_exit()} aborts destroying a still-held mutex (\texttt{pthread\_mutex\_destroy\ ==\ 0} assertion) on the next \textbf{Stop}. \texttt{UsbAudioDriver::close()} force-zeroes the refcount and joins the thread before \texttt{libusb\_exit}. Separately, a \textbf{silent USB-DAC recording is almost always the interface\textquotesingle s input gain at zero}, not a bug --- capture/encode/mux all work, the samples are just noise-floor.
+\item
+  \textbf{UI} (\texttt{cpp/ui/ui.cc}): drawn with \texttt{Vk\_Canvas\_Lb\_LAW} + \texttt{vulkan\_font\_engine} (MSDF fonts), composited over the camera preview (which freezes during RAW recording --- see Lifecycle). The recording UI is just the \textbf{shutter + a PHOTO/VIDEO switch} (\texttt{ui::UI::Action} is \texttt{\{NONE,\ TOGGLE\_MODE,\ SHUTTER\}}; touch handling in \texttt{app.cc}), plus a \textbf{"Processing N\%"} readout during the \texttt{FINALIZING} offline drain. Earlier builds exposed DN/DM/TD/CD RAW-pipeline A/B toggle buttons; those were \textbf{retired} once the best config was locked in as the default --- the denoise/demosaic knobs now live only as \texttt{RawVideoPipeline} atomic defaults, not UI. The \texttt{Recorder::set\_*}/\texttt{RawVideoPipeline::set\_*} hooks remain for re-wiring.
+\end{itemize}
+
+\subsection{\texorpdfstring{Libraries under \texttt{libs/} \& the "improve libraries on the fly" rule}{Libraries under libs/ \& the "improve libraries on the fly" rule}}\label{libraries-under-libs--the-improve-libraries-on-the-fly-rule}
+
+Libraries are organized into \texttt{libs/firstparty/} (minervarr repos) and \texttt{libs/thirdparty/} (external dependencies):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{First-party submodules} (\texttt{libs/firstparty/}): \texttt{Vk\_Canvas\_Lb\_LAW} (canvas + font engine, bundles FreeType + msdfgen), \texttt{archive\_engine}, \texttt{audio\_engine} (\texttt{regen\_atlas} removed 2026-12-25: unused).
+\item
+  \textbf{Third-party submodules} (\texttt{libs/thirdparty/}): \texttt{libebml}, \texttt{libmatroska}, \texttt{flac}, \texttt{ncnn} (NCNN, built with \texttt{NCNN\_VULKAN\ ON}), \texttt{rnnoise}. \texttt{libusb} comes via \texttt{audio\_engine}\textquotesingle s \texttt{usb\_audio.cpp}.
+\item
+  \textbf{Vendored source (not submodules), also built by CMake:} \texttt{libs/thirdparty/kiss\_fft} and \texttt{libs/thirdparty/soxr} (\texttt{CMakeLists.txt} \textasciitilde lines 23--40).
+\item
+  \textbf{Prebuilt import (not compiled):} \texttt{libs/thirdparty/onnxruntime} --- an \texttt{IMPORTED} \texttt{.so} per ABI (\texttt{CMakeLists.txt} \textasciitilde lines 43--48).
+\end{itemize}
+
+Per \texttt{GUIDE.md}\textquotesingle s core principle: when this app needs a capability from \texttt{Vk\_Canvas\_Lb\_LAW}, \texttt{audio\_engine}, etc., \textbf{the fix belongs in that library\textquotesingle s repo}, not in a workaround here, so every consuming project benefits. (So real bug fixes land \emph{inside} \texttt{libs/firstparty/\textless{}submodule\textgreater{}/…} --- e.g. the USB teardown fix above is in \texttt{audio\_engine}, and the camera-preview compositing --- \texttt{Renderer::update\_camera\_frame}/\texttt{clear\_camera\_frames}, AHardwareBuffer→Vulkan YCbCr import --- lives in \texttt{Vk\_Canvas\_Lb\_LAW}\textquotesingle s \texttt{renderer.cc}.) \textbf{Renderer-teardown gotcha:} \texttt{Renderer::cleanup\_hwb\_resources()} destroys the descriptor pool \emph{and then} calls \texttt{clear\_camera\_frames()}, which \texttt{vkResetDescriptorPool}s it again → a Mali \texttt{pthread\_mutex\_destroy} abort on every background/surface-loss. Handles must be nulled right after \texttt{vkDestroy*} so the second pass skips them.
+
+\textbf{Exception to note:} the \texttt{archive\_engine} submodule\textquotesingle s native API changed and no longer builds against this project, so its native usage was replaced by a local restored copy at \texttt{cpp/archive.cc} (\texttt{archive::get\_documents\_path}); only its C++ \emph{headers} are still on the include path (CMake). Its \textbf{Java was unused and is no longer on the source path} (dropped when the camera became a library). \texttt{audio\_engine}\textquotesingle s Java moved to the \texttt{:engine-audio} module. Don\textquotesingle t assume the \texttt{archive\_engine} submodule native code is in use.
+
+\subsection{Repo hygiene notes}\label{repo-hygiene-notes}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{camera/.cxx/} (CMake/Ninja build cache) is committed and shows up churned in \texttt{git\ status} --- generally not something to hand-edit; don\textquotesingle t include its noise in feature commits.
+\item
+  \texttt{tools/script.py} / \texttt{tools/script\_writer.py} / \texttt{tools/patch\_hwb\_cache.py} are standalone Python dev/bundling helpers, not part of the Gradle build. \texttt{tools/build\_model.py}, \texttt{tools/convert\_dncnn.py}, \texttt{tools/convert\_dncnn\_bayer.py}, and \texttt{tools/dump\_erb.py} are likewise standalone helpers for the AI work (model build/conversion and ERB-filterbank dump). \texttt{tools/df\_validate.py} is the DeepFilterNet audio \textbf{parity/quality oracle} (needs the \texttt{.venv\_313} venv with \texttt{onnxruntime}/\texttt{libdf}/\texttt{soundfile}); \texttt{tmp\_df\_golden/} holds its scratch/golden fixtures (dev-only, ignorable).
+\item
+  The old release \texttt{signingConfig} (checked-in keystore password) was \textbf{removed} when \texttt{app/} became the \texttt{:camera} library --- the \texttt{.aar} is unsigned (the host app signs), and \texttt{:demo} uses debug signing. \texttt{bruno.jks} remains at the repo root but is no longer referenced by any \texttt{build.gradle}. Do not reintroduce the password into new files or logs.
+\end{itemize}
+
+\end{document}
