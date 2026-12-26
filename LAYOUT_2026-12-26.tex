@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}\usepackage{enumitem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{ProCamera --- repository layout after the essential refactor}\author{Doc\_ProCamera}\date{2026-12-26}
+\begin{document}\maketitle
+Supersedes the move table at the top of \code{CLAUDE.md} (kept as history). ProCamera is a real Android application, so it has a platform repository.
+\section*{Repositories}
+\begin{itemize}[nosep]
+\item \code{src\_ProCamera}: essential C++ (\code{src/}), \code{assets/} (models, font), vendored \code{libs/thirdparty}, submodules, standalone \code{CMakeLists.txt} (object library \code{procamera}), \code{ESSENCE.tex}, \code{LICENSE}.
+\item \code{src\_android\_ProCamera} (new, local only, no remote, branch \code{main}): Gradle (\code{:camera}, \code{:engine-audio}, optional \code{:demo} from \code{test\_ProCamera/demo}), Java, manifests, ProGuard, and \code{camera/src/main/cpp/CMakeLists.txt}, which builds the third-party libraries and \code{libcamera\_recorder.so}. It contains \code{src\_ProCamera} as a submodule (url \code{https://github.com/minervarr/src\_ProCamera.git}). Build: \code{git submodule update --init --recursive}, then \code{gradle :demo:assembleDebug}.
+\item \code{test\_ProCamera}: demo app, scripts, tools, tests (\code{cwb\_static\_check}, native cross build, Gradle Java compile).
+\end{itemize}
+\section*{Path map (old $\rightarrow$ new)}
+\begin{tabular}{ll}
+\code{src\_ProCamera/camera/src/main/cpp/*} (except CMakeLists) & \code{src\_ProCamera/src/*}\\
+\code{src\_ProCamera/camera/src/main/assets/*} & \code{src\_ProCamera/assets/*}\\
+\code{src\_ProCamera/camera/src/main/cpp/CMakeLists.txt} & \code{src\_android\_ProCamera/camera/src/main/cpp/CMakeLists.txt} (+ new \code{src\_ProCamera/CMakeLists.txt})\\
+\code{camera/build.gradle}, \code{camera/src/main/java}, manifest, \code{engine-audio}, \code{build.gradle}, \code{settings.gradle} & same paths in \code{src\_android\_ProCamera}\\
+\code{libs/firstparty/audio\_engine} & \code{libs/firstparty/src\_AudioEngine} (bumped to the flattened \code{main}; \code{core/include} is now \code{include})\\
+\end{tabular}
+\section*{Open items}
+\begin{itemize}[nosep]
+\item \code{src\_VkCanvasLbLaw} is being flattened by another agent: the platform CMake still does \code{add\_subdirectory(\$\{CANVAS\_DIR\}/core)} and includes \code{\$\{CANVAS\_DIR\}/core}; update them when it finishes (marked PENDING in the file).
+\item \code{engine-audio} points at \code{src\_AudioEngine/src/main/java}, which does not exist (the engine no longer ships Java; the recipe is \code{doc\_AudioEngine/ANDROID\_RECIPE.tex}). The module compiles empty as before. Decide whether to drop it.
+\item Vendored \code{kiss\_fft}, \code{soxr}, \code{onnxruntime/include} could become submodules named like their upstream repos. \code{soxr} needs CMake $<$ 4 or a policy minimum (Android SDK CMake 3.22.1 works).
+\item \code{CLAUDE.md}, \code{README.md}, \code{GUIDE.md} are Markdown: convert to \code{.tex}. Java (4 files) is inventoried, not rewritten.
+\item Not verified here: native cross build and Gradle (nested submodules empty, canvas \code{core/} gone, no gradle on PATH).
+\end{itemize}
+\end{document}
